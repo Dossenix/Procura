@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <title>Calcolo Pulizia Fedina</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/a2d9b6b0af.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div class="container">
+    <div class="main">
+      <h1><i class="fas fa-broom"></i> Calcolo Pulizia Fedina</h1>
+
+      <label>📄 Inserisci Fattura:</label><br>
+      <input type="number" id="fatturaInput" placeholder="Es: 10000">
+      <button onclick="aggiungiFattura()">➕ Aggiungi</button>
+
+      <div id="listaFatture"></div>
+
+      <label>🧼 Seleziona Percentuale di Pulizia:</label><br>
+      <select id="percentualePulizia">
+        <option value="25">Prima Pulizia (25%)</option>
+        <option value="50">Seconda Pulizia (50%)</option>
+        <option value="75">Terza Pulizia (75%)</option>
+        <option value="100">Quarta Pulizia (100%)</option>
+      </select><br><br>
+
+      <button onclick="calcolaTotale()">🧮 Calcola Totale</button>
+
+      <div id="risultato" class="fade-in"></div>
+      <div class="calcolo-error">
+        <p>Hai sbagliato a sommare? Elimina il calcolo</p>
+        <button class="azzera" onclick="azzeraCalcolo()">❌ Elimina Calcolo</button>
+      </div>
+    </div>
+
+    <div class="sidebar">
+      <h2>🕒 Cronologia Pulizie</h2>
+      <ul id="cronologia"></ul>
+      <button class="azzera" onclick="azzeraCronologia()">🗑️ Elimina Cronologia</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
