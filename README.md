@@ -1,46 +1,46 @@
 # Calcolo Pulizia Fedina
 
-Web app che consente di:
+Web app statica per sommare fatture, applicare una percentuale di pulizia e calcolare il compenso della procura. Non richiede installazione, account o connessione internet.
 
-- Inserire e sommare fatture
-- Selezionare il livello di "Pulizia Fedina" (25%, 50%, 75%, 100%)
-- Calcolare automaticamente il compenso della procura (10% sul totale maggiorato)
-- Visualizzare il riepilogo completo
-- Tenere traccia delle operazioni in una cronologia laterale
+## Funzionalità
 
-## 🔢 Come funziona
+- Inserimento di fatture singole o tramite importi rapidi
+- Rimozione delle singole fatture e azzeramento dell’elenco
+- Livelli di pulizia del 25%, 50%, 75% e 100%
+- Riepilogo aggiornato in tempo reale
+- Compenso della procura calcolato al 10% sul totale maggiorato
+- Cronologia persistente salvata esclusivamente nel browser
+- Ripristino ed eliminazione dei calcoli precedenti
+- Esportazione della cronologia in formato CSV
+- Copia del riepilogo negli appunti
+- Tema chiaro e scuro
+- Interfaccia responsive e accessibile
+- Funzionamento completamente offline
 
-1. Inserisci le fatture una alla volta cliccando "Aggiungi"
-2. Seleziona la % di pulizia (prima, seconda, terza o quarta)
-3. Clicca su "Calcola Totale"
-4. Visualizza il totale da fatturare e il compenso
-5. Ogni calcolo viene salvato nella cronologia sulla destra
+## Formula
 
-## 💡 Esempio di calcolo
+```text
+Totale maggiorato = Totale fatture × (1 + percentuale pulizia)
+Compenso = Totale maggiorato × 10%
+Totale finale = Totale maggiorato + Compenso
+```
 
-- Fatture: 10.000 $
-- Pulizia: 50% → Totale = 15.000 $
-- Compenso: 10% di 15.000 $ = 1.500 $
-- Totale da fatturare: **16.500 $**
+### Esempio
 
-## 🌗 Caratteristiche
+Con fatture per **10.000 $** e pulizia al **50%**:
 
-- Interfaccia moderna con layout a 2 colonne
-- Icone e animazioni fade-in
-- Layout responsive
-- Completamente funzionante offline
+- Totale maggiorato: 15.000 $
+- Compenso del 10%: 1.500 $
+- Totale finale: **16.500 $**
 
-## 🌐 Sito online
+## Utilizzo
 
-Una volta caricato su GitHub Pages, sarà visibile all’indirizzo:
+Apri `index.html` in un browser oppure visita:
 
-`https://dossenix.github.io/NOME-REPO/`
+[https://dossenix.github.io/Procura/](https://dossenix.github.io/Procura/)
 
-## 📦 Come usarlo
-
-1. Estrai lo ZIP
-2. Carica i file su GitHub o apri `index.html` in un browser
+La cronologia usa `localStorage`: i dati restano sul dispositivo e non vengono inviati a servizi esterni.
 
 ---
 
-Creato con ❤️ da Dossenix
+Creato da Dossenix.

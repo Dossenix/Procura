@@ -1,47 +1,281 @@
 <!DOCTYPE html>
-<html lang="it">
-<head>
-  <meta charset="UTF-8">
-  <title>Calcolo Pulizia Fedina</title>
-  <link rel="stylesheet" href="style.css">
-  <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
-  <script src="https://kit.fontawesome.com/a2d9b6b0af.js" crossorigin="anonymous"></script>
-</head>
-<body>
-  <div class="container">
-    <div class="main">
-      <h1><i class="fas fa-broom"></i> Calcolo Pulizia Fedina</h1>
+<html lang="it" data-theme="dark">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta
+      name="description"
+      content="Calcola maggiorazione, compenso e totale delle fatture con una cronologia privata salvata sul dispositivo."
+    >
+    <meta name="theme-color" content="#0b1220">
+    <meta property="og:title" content="Calcolo Pulizia Fedina">
+    <meta
+      property="og:description"
+      content="Un calcolatore rapido, preciso e privato per fatture, maggiorazioni e compensi."
+    >
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://dossenix.github.io/Procura/">
+    <meta property="og:image" content="https://dossenix.github.io/Procura/og.png">
+    <meta property="og:image:width" content="1732">
+    <meta property="og:image:height" content="908">
+    <meta property="og:image:alt" content="Calcolo Pulizia Fedina — Ogni cifra, sotto controllo.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Calcolo Pulizia Fedina">
+    <meta name="twitter:description" content="Ogni cifra, sotto controllo.">
+    <meta name="twitter:image" content="https://dossenix.github.io/Procura/og.png">
+    <title>Calcolo Pulizia Fedina</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#calcolatore">Vai al calcolatore</a>
 
-      <label>📄 Inserisci Fattura:</label><br>
-      <input type="number" id="fatturaInput" placeholder="Es: 10000">
-      <button onclick="aggiungiFattura()">➕ Aggiungi</button>
+    <div class="ambient ambient-one" aria-hidden="true"></div>
+    <div class="ambient ambient-two" aria-hidden="true"></div>
 
-      <div id="listaFatture"></div>
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="Calcolo Pulizia Fedina — torna all'inizio">
+        <span class="brand-mark" aria-hidden="true">PF</span>
+        <span>
+          <strong>Procura</strong>
+          <small>Financial tools</small>
+        </span>
+      </a>
 
-      <label>🧼 Seleziona Percentuale di Pulizia:</label><br>
-      <select id="percentualePulizia">
-        <option value="25">Prima Pulizia (25%)</option>
-        <option value="50">Seconda Pulizia (50%)</option>
-        <option value="75">Terza Pulizia (75%)</option>
-        <option value="100">Quarta Pulizia (100%)</option>
-      </select><br><br>
-
-      <button onclick="calcolaTotale()">🧮 Calcola Totale</button>
-
-      <div id="risultato" class="fade-in"></div>
-      <div class="calcolo-error">
-        <p>Hai sbagliato a sommare? Elimina il calcolo</p>
-        <button class="azzera" onclick="azzeraCalcolo()">❌ Elimina Calcolo</button>
+      <div class="header-actions">
+        <span class="privacy-badge">
+          <span class="status-dot" aria-hidden="true"></span>
+          Dati solo sul dispositivo
+        </span>
+        <button
+          class="icon-button"
+          id="themeToggle"
+          type="button"
+          aria-label="Attiva tema chiaro"
+          title="Cambia tema"
+        >
+          <span id="themeIcon" aria-hidden="true">☼</span>
+        </button>
       </div>
-    </div>
+    </header>
 
-    <div class="sidebar">
-      <h2>🕒 Cronologia Pulizie</h2>
-      <ul id="cronologia"></ul>
-      <button class="azzera" onclick="azzeraCronologia()">🗑️ Elimina Cronologia</button>
-    </div>
-  </div>
+    <main class="page" id="calcolatore">
+      <section class="hero" aria-labelledby="pageTitle">
+        <p class="eyebrow">Calcolo rapido · Risultati precisi</p>
+        <h1 id="pageTitle">Ogni cifra, finalmente<br><span>sotto controllo.</span></h1>
+        <p class="hero-copy">
+          Inserisci le fatture, scegli il livello di pulizia e ottieni subito
+          il totale completo di compenso.
+        </p>
+      </section>
 
-  <script src="script.js"></script>
-</body>
+      <div class="workspace">
+        <div class="editor-column">
+          <section class="panel invoice-panel" aria-labelledby="invoiceTitle">
+            <div class="section-heading">
+              <span class="step-number" aria-hidden="true">01</span>
+              <div>
+                <p class="section-kicker">Importi</p>
+                <h2 id="invoiceTitle">Aggiungi le fatture</h2>
+              </div>
+              <span class="count-badge" id="invoiceCount">0 fatture</span>
+            </div>
+
+            <form id="invoiceForm" novalidate>
+              <label class="field-label" for="fatturaInput">Importo fattura</label>
+              <div class="input-row">
+                <div class="money-input">
+                  <span aria-hidden="true">$</span>
+                  <input
+                    id="fatturaInput"
+                    name="fattura"
+                    type="number"
+                    min="0.01"
+                    step="0.01"
+                    inputmode="decimal"
+                    placeholder="10.000,00"
+                    aria-describedby="invoiceHint invoiceError"
+                    autocomplete="off"
+                  >
+                </div>
+                <button class="button button-primary add-button" type="submit">
+                  <span aria-hidden="true">+</span>
+                  Aggiungi
+                </button>
+              </div>
+              <div class="field-footer">
+                <p class="field-hint" id="invoiceHint">Premi Invio per aggiungere rapidamente</p>
+                <p class="field-error" id="invoiceError" role="alert"></p>
+              </div>
+            </form>
+
+            <div class="quick-add" aria-label="Importi rapidi">
+              <span>Importi rapidi</span>
+              <button type="button" data-quick-amount="1000">+ 1.000 $</button>
+              <button type="button" data-quick-amount="5000">+ 5.000 $</button>
+              <button type="button" data-quick-amount="10000">+ 10.000 $</button>
+            </div>
+
+            <div class="invoice-list-wrap">
+              <div class="empty-list" id="invoiceEmpty">
+                <span class="empty-icon" aria-hidden="true">＋</span>
+                <div>
+                  <strong>Nessuna fattura inserita</strong>
+                  <p>Gli importi aggiunti compariranno qui.</p>
+                </div>
+              </div>
+              <ul class="invoice-list" id="listaFatture" aria-label="Fatture inserite"></ul>
+            </div>
+
+            <div class="invoice-total">
+              <span>Totale fatture</span>
+              <strong id="baseTotal">0,00 $</strong>
+              <button class="text-button danger-text" id="clearInvoices" type="button" disabled>
+                Svuota elenco
+              </button>
+            </div>
+          </section>
+
+          <section class="panel cleaning-panel" aria-labelledby="cleaningTitle">
+            <div class="section-heading">
+              <span class="step-number" aria-hidden="true">02</span>
+              <div>
+                <p class="section-kicker">Maggiorazione</p>
+                <h2 id="cleaningTitle">Scegli il livello di pulizia</h2>
+              </div>
+            </div>
+
+            <fieldset class="level-grid">
+              <legend class="sr-only">Percentuale di pulizia</legend>
+
+              <label class="level-option">
+                <input type="radio" name="pulizia" value="25" checked>
+                <span class="level-card">
+                  <span class="level-name">Prima</span>
+                  <strong>25%</strong>
+                  <small>Livello base</small>
+                </span>
+              </label>
+
+              <label class="level-option">
+                <input type="radio" name="pulizia" value="50">
+                <span class="level-card">
+                  <span class="level-name">Seconda</span>
+                  <strong>50%</strong>
+                  <small>Livello medio</small>
+                </span>
+              </label>
+
+              <label class="level-option">
+                <input type="radio" name="pulizia" value="75">
+                <span class="level-card">
+                  <span class="level-name">Terza</span>
+                  <strong>75%</strong>
+                  <small>Livello alto</small>
+                </span>
+              </label>
+
+              <label class="level-option">
+                <input type="radio" name="pulizia" value="100">
+                <span class="level-card">
+                  <span class="level-name">Quarta</span>
+                  <strong>100%</strong>
+                  <small>Livello massimo</small>
+                </span>
+              </label>
+            </fieldset>
+
+            <div class="formula-strip" aria-label="Formula applicata">
+              <span>Fatture</span>
+              <b aria-hidden="true">+</b>
+              <span>Maggiorazione</span>
+              <b aria-hidden="true">+</b>
+              <span>Compenso 10%</span>
+              <b aria-hidden="true">=</b>
+              <strong>Totale finale</strong>
+            </div>
+          </section>
+        </div>
+
+        <aside class="result-column" aria-label="Riepilogo del calcolo">
+          <section class="summary-card" id="resultCard" aria-labelledby="summaryTitle">
+            <div class="summary-topline">
+              <div>
+                <p class="section-kicker">03 · Riepilogo live</p>
+                <h2 id="summaryTitle">Totale da fatturare</h2>
+              </div>
+              <span class="live-indicator"><i aria-hidden="true"></i> Live</span>
+            </div>
+
+            <div class="grand-total" aria-live="polite">
+              <span>Totale finale</span>
+              <strong id="grandTotal">0,00 $</strong>
+              <small id="summaryCaption">Aggiungi almeno una fattura per iniziare</small>
+            </div>
+
+            <dl class="breakdown">
+              <div>
+                <dt>Somma fatture</dt>
+                <dd id="summaryBase">0,00 $</dd>
+              </div>
+              <div>
+                <dt>Maggiorazione <span id="summaryRate">25%</span></dt>
+                <dd id="summaryMarkup">0,00 $</dd>
+              </div>
+              <div class="subtotal-row">
+                <dt>Totale maggiorato</dt>
+                <dd id="summarySubtotal">0,00 $</dd>
+              </div>
+              <div>
+                <dt>Compenso procuratore <span>10%</span></dt>
+                <dd id="summaryFee">0,00 $</dd>
+              </div>
+            </dl>
+
+            <button class="button button-accent button-full" id="calculateButton" type="button" disabled>
+              Calcola e salva
+              <span aria-hidden="true">→</span>
+            </button>
+            <button class="button button-ghost button-full" id="copyButton" type="button" disabled>
+              Copia riepilogo
+            </button>
+            <p class="save-feedback" id="saveFeedback" aria-live="polite"></p>
+          </section>
+        </aside>
+      </div>
+
+      <section class="panel history-panel" aria-labelledby="historyTitle">
+        <div class="section-heading history-heading">
+          <span class="step-number" aria-hidden="true">04</span>
+          <div>
+            <p class="section-kicker">Archivio locale</p>
+            <h2 id="historyTitle">Cronologia calcoli</h2>
+          </div>
+          <span class="count-badge" id="historyCount">0 operazioni</span>
+          <div class="history-actions">
+            <button class="text-button" id="exportHistory" type="button" disabled>Esporta CSV</button>
+            <button class="text-button danger-text" id="clearHistory" type="button" disabled>
+              Elimina tutto
+            </button>
+          </div>
+        </div>
+
+        <div class="history-empty" id="historyEmpty">
+          <span aria-hidden="true">↗</span>
+          <div>
+            <strong>La cronologia è pronta</strong>
+            <p>I calcoli salvati resteranno disponibili anche dopo aver chiuso la pagina.</p>
+          </div>
+        </div>
+        <ul class="history-list" id="cronologia" aria-label="Cronologia dei calcoli"></ul>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Creato da <strong>Dossenix</strong></p>
+      <p>100% offline · Nessun dato lascia il dispositivo</p>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="script.js"></script>
+  </body>
 </html>
