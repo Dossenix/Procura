@@ -8,7 +8,7 @@ Web app statica per sommare fatture, applicare una percentuale di pulizia e calc
 - Rimozione delle singole fatture e azzeramento dell’elenco
 - Livelli di pulizia del 25%, 50%, 75% e 100%
 - Riepilogo aggiornato in tempo reale
-- Compenso della procura calcolato al 10% sul totale maggiorato
+- Compenso della procura calcolato al 25% sul totale maggiorato
 - Cronologia persistente salvata esclusivamente nel browser
 - Ripristino ed eliminazione dei calcoli precedenti
 - Esportazione della cronologia in formato CSV
@@ -21,7 +21,7 @@ Web app statica per sommare fatture, applicare una percentuale di pulizia e calc
 
 ```text
 Totale maggiorato = Totale fatture × (1 + percentuale pulizia)
-Compenso = Totale maggiorato × 10%
+Compenso = Totale maggiorato × 25%
 Totale finale = Totale maggiorato + Compenso
 ```
 
@@ -30,14 +30,16 @@ Totale finale = Totale maggiorato + Compenso
 Con fatture per **10.000 $** e pulizia al **50%**:
 
 - Totale maggiorato: 15.000 $
-- Compenso del 10%: 1.500 $
-- Totale finale: **16.500 $**
+- Compenso del 25%: 3.750 $
+- Totale finale: **18.750 $**
 
 ## Utilizzo
 
 Apri `index.html` in un browser oppure visita:
 
 [https://dossenix.github.io/Procura/](https://dossenix.github.io/Procura/)
+
+I calcoli precedenti mantengono importi e quota originali; ripristinandoli, il riepilogo viene ricalcolato con la quota attuale del 25%. Anche il CSV riporta la percentuale applicata a ogni operazione.
 
 La cronologia usa `localStorage`: i dati restano sul dispositivo e non vengono inviati a servizi esterni.
 

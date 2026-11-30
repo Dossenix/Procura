@@ -6,7 +6,7 @@ const STORAGE_KEYS = {
 };
 
 const MAX_HISTORY_ITEMS = 50;
-const COMPENSATION_RATE = 0.1;
+const COMPENSATION_RATE = 0.25;
 
 const state = {
   invoices: [],
@@ -196,6 +196,7 @@ function saveCalculation() {
     invoices: state.invoices.map((invoice) => invoice.amount),
     invoiceCount: state.invoices.length,
     cleaningRate: state.cleaningRate,
+    compensationRate: COMPENSATION_RATE,
     ...values
   };
 
@@ -208,6 +209,11 @@ function saveCalculation() {
   elements.resultCard.classList.remove("result-pulse");
   requestAnimationFrame(() => elements.resultCard.classList.add("result-pulse"));
   showToast("Calcolo completato e salvato");
+}
+
+function formatCompensationRate(record) {
+  // Older records used 10%; preserve their original amounts.
+  return `${(record.compensationRate ?? 0.1) * 100}%`;
 }
 
 function buildHistoryItem(record) {
@@ -235,7 +241,7 @@ function buildHistoryItem(record) {
   const detailValues = [
     `${record.invoiceCount} ${pluralize(record.invoiceCount, "fattura", "fatture")}`,
     `Base ${formatCurrency(record.base)}`,
-    `Compenso ${formatCurrency(record.fee)}`
+    `Quota procura ${formatCompensationRate(record)}: ${formatCurrency(record.fee)}`
   ];
   detailValues.forEach((value) => {
     const detail = document.createElement("span");
@@ -297,7 +303,7 @@ function restoreHistoryRecord(id) {
   renderInvoices();
   renderSummary();
   document.getElementById("calcolatore").scrollIntoView({ behavior: "smooth" });
-  showToast("Calcolo ripristinato");
+  showToast("Calcolo ripristinato con quota procura al 25%");
 }
 
 function removeHistoryRecord(id) {
@@ -361,7 +367,7 @@ function buildSummaryText() {
     `Fatture (${state.invoices.length}): ${formatCurrency(values.base)}`,
     `Maggiorazione (${state.cleaningRate}%): ${formatCurrency(values.markup)}`,
     `Totale maggiorato: ${formatCurrency(values.subtotal)}`,
-    `Compenso procuratore (10%): ${formatCurrency(values.fee)}`,
+    `Quota procura (${COMPENSATION_RATE * 100}%): ${formatCurrency(values.fee)}`,
     `Totale finale: ${formatCurrency(values.total)}`
   ].join("\n");
 }
@@ -393,6 +399,7 @@ function exportHistory() {
     "Pulizia",
     "Maggiorazione",
     "Totale maggiorato",
+    "Quota procura (%)",
     "Compenso",
     "Totale finale"
   ];
@@ -403,6 +410,7 @@ function exportHistory() {
     `${record.cleaningRate}%`,
     record.markup.toFixed(2),
     record.subtotal.toFixed(2),
+    formatCompensationRate(record),
     record.fee.toFixed(2),
     record.total.toFixed(2)
   ]);
@@ -503,6 +511,10 @@ elements.themeToggle.addEventListener("click", () => {
   } catch {
     // Il tema resta comunque attivo per la sessione corrente.
   }
+});
+
+document.querySelectorAll("[data-compensation-rate]").forEach((label) => {
+  label.textContent = `${COMPENSATION_RATE * 100}%`;
 });
 
 initializeTheme();

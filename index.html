@@ -37,7 +37,7 @@
         <span class="brand-mark" aria-hidden="true">PF</span>
         <span>
           <strong>Procura</strong>
-          <small>Financial tools</small>
+          <small>Calcolo pulizia fedina</small>
         </span>
       </a>
 
@@ -60,19 +60,25 @@
 
     <main class="page" id="calcolatore">
       <section class="hero" aria-labelledby="pageTitle">
-        <p class="eyebrow">Calcolo rapido · Risultati precisi</p>
-        <h1 id="pageTitle">Ogni cifra, finalmente<br><span>sotto controllo.</span></h1>
-        <p class="hero-copy">
-          Inserisci le fatture, scegli il livello di pulizia e ottieni subito
-          il totale completo di compenso.
-        </p>
+        <div class="hero-content">
+          <p class="eyebrow">Procura · Strumenti operativi</p>
+          <h1 id="pageTitle">Calcola la pulizia.<br><span>Il totale è già pronto.</span></h1>
+          <p class="hero-copy">
+            Inserisci le fatture, scegli il livello di pulizia e ottieni subito
+            il totale completo della quota della procura.
+          </p>
+        </div>
+        <div class="fee-highlight">
+          <span class="section-kicker">Quota della procura</span>
+          <strong data-compensation-rate>25%</strong>
+          <p>Sul totale maggiorato.<br>Inclusa automaticamente nel calcolo.</p>
+        </div>
       </section>
 
       <div class="workspace">
         <div class="editor-column">
           <section class="panel invoice-panel" aria-labelledby="invoiceTitle">
             <div class="section-heading">
-              <span class="step-number" aria-hidden="true">01</span>
               <div>
                 <p class="section-kicker">Importi</p>
                 <h2 id="invoiceTitle">Aggiungi le fatture</h2>
@@ -137,7 +143,6 @@
 
           <section class="panel cleaning-panel" aria-labelledby="cleaningTitle">
             <div class="section-heading">
-              <span class="step-number" aria-hidden="true">02</span>
               <div>
                 <p class="section-kicker">Maggiorazione</p>
                 <h2 id="cleaningTitle">Scegli il livello di pulizia</h2>
@@ -189,7 +194,7 @@
               <b aria-hidden="true">+</b>
               <span>Maggiorazione</span>
               <b aria-hidden="true">+</b>
-              <span>Compenso 10%</span>
+              <span>Quota procura <span data-compensation-rate>25%</span></span>
               <b aria-hidden="true">=</b>
               <strong>Totale finale</strong>
             </div>
@@ -200,7 +205,7 @@
           <section class="summary-card" id="resultCard" aria-labelledby="summaryTitle">
             <div class="summary-topline">
               <div>
-                <p class="section-kicker">03 · Riepilogo live</p>
+                <p class="section-kicker">Il tuo riepilogo</p>
                 <h2 id="summaryTitle">Totale da fatturare</h2>
               </div>
               <span class="live-indicator"><i aria-hidden="true"></i> Live</span>
@@ -226,14 +231,13 @@
                 <dd id="summarySubtotal">0,00 $</dd>
               </div>
               <div>
-                <dt>Compenso procuratore <span>10%</span></dt>
+                <dt>Quota procura <span data-compensation-rate>25%</span></dt>
                 <dd id="summaryFee">0,00 $</dd>
               </div>
             </dl>
 
             <button class="button button-accent button-full" id="calculateButton" type="button" disabled>
               Calcola e salva
-              <span aria-hidden="true">→</span>
             </button>
             <button class="button button-ghost button-full" id="copyButton" type="button" disabled>
               Copia riepilogo
@@ -245,7 +249,6 @@
 
       <section class="panel history-panel" aria-labelledby="historyTitle">
         <div class="section-heading history-heading">
-          <span class="step-number" aria-hidden="true">04</span>
           <div>
             <p class="section-kicker">Archivio locale</p>
             <h2 id="historyTitle">Cronologia calcoli</h2>
@@ -272,7 +275,7 @@
 
     <footer class="site-footer">
       <p>Creato da <strong>Dossenix</strong></p>
-      <p>100% offline · Nessun dato lascia il dispositivo</p>
+      <p>Calcoli locali · Nessun dato inviato al server</p>
     </footer>
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
